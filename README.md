@@ -210,3 +210,11 @@ SEMILLA21
 ### 12 / 11 / 2026
 **PRACTICA3 Terminada**
 
+### 30/11/2026
+**PROYECTO FINAL**
+Integrantes
+Carrillo Pérez Mariana
+Cruz Salgado Oscar
+Domínguez Celis Aketzalli Valeria
+González Aceves Luis Fernando
+
