@@ -218,3 +218,5 @@ Cruz Salgado Oscar
 Domínguez Celis Aketzalli Valeria
 González Aceves Luis Fernando
 
+### 06 / 12 / 2026
+**PRACTICA4 TERMINADA**
