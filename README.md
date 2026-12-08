@@ -220,3 +220,58 @@ González Aceves Luis Fernando
 
 ### 06 / 12 / 2026
 **PRACTICA4 TERMINADA**
+
+### Práctica 4 — Exploración y validación con pandas y expresiones regulares
+
+**Fecha de finalización:** 06/12/2026
+**Semilla 21 Citas Médicas**
+
+**Descripción:**
+
+Se realizó una exploración del conjunto de datos `citas_medicas-ruido_100000.csv` utilizando la biblioteca pandas. Se analizaron sus dimensiones, valores faltantes, registros duplicados y promedios de tiempo de espera agrupados por especialidad. También se validaron los formatos de correo electrónico y teléfono mediante expresiones regulares.
+
+**Resultados principales:**
+
+- **Dimensiones:** 103,000 filas y 9 columnas.
+- **Valores faltantes:** 32,959.
+- **Filas completamente duplicadas:** 3,000 (2.91%).
+- **Identificadores duplicados:** 3,000.
+- Se encontraron 28 variantes de especialidad, conservando las diferencias de mayúsculas, minúsculas y espacios.
+
+**Agrupación por especialidad:**
+
+- **Promedio más alto:** `OFTALMOLOGIA`, con 105.11 minutos.
+  - Tamaño del grupo: 278 filas.
+  - Valores numéricos no nulos: 267.
+- **Promedio más bajo:** `  Oftalmologia  `, con 58.61 minutos.
+
+**Validación de datos:**
+
+- Correos electrónicos inválidos: 7,903 (7.99%).
+- Teléfonos inválidos: 9,918 (10.03%).
+
+**Comparación con la Práctica 2:**
+
+El promedio de `tiempo_espera_min` fue de 72.70 minutos tanto en la Práctica 2 (Python) como en la Práctica 4 (pandas). La diferencia fue de 0.00, por lo que ambos resultados coinciden.
+
+**Finalmente:**
+
+Se realizó un diagnóstico de calidad de los datos sin modificar el archivo original. Se identificaron valores faltantes, registros duplicados, variantes en las categorías y formatos inválidos de correo electrónico y teléfono.
+
+
+### PRACTICA ANTERIORES
+## Descripción de las prácticas
+
+### Práctica 1 — Setup y reconocimiento del dataset
+Se configuró el entorno de trabajo con Python, VS Code y Git. Se realizó un primer análisis del dataset utilizando Python puro, identificando sus dimensiones, columnas, valores únicos, estadísticas básicas y celdas vacías.
+
+### Práctica 2 — Procesamiento de datos con Python puro
+Se procesó el dataset mediante listas, diccionarios y funciones. Se calcularon conteos por categoría, estadísticas descriptivas, promedios y filtros utilizando `map()`, `filter()` y `lambda`.
+
+### Práctica 3 — Estadística descriptiva con NumPy
+Se utilizaron arreglos de NumPy para calcular estadísticas descriptivas, identificar valores atípicos y comparar el rendimiento de NumPy con los cálculos realizados mediante Python puro.
+
+### Práctica 4 — Exploración y validación con pandas
+Se analizaron las dimensiones, valores faltantes, duplicados y promedios por categoría del dataset. También se validaron correos electrónicos y teléfonos mediante expresiones regulares y se compararon los resultados con la Práctica 2.
+
+
