@@ -45,6 +45,37 @@ Listo ya estan los archivos requeridos.
 
 ## Observaciones del profesor
 
+### Práctica 4 — evaluación (9-dic-2026)
+
+**Calificación: 99 / 100**
+
+Entregada el **6-dic-2026 a las 21:07**, dentro del plazo (la entrega cerraba el mar 8-dic), así que no lleva penalización por retraso.
+
+**Lo que destaca:** Práctica correcta, y el README es de los mejores: reportaron los dos hallazgos que pedía el enunciado sin que valieran puntos — las filas con el mismo `id` y datos distintos, y el tamaño del grupo del que salió la categoría con el promedio más alto. Eso es justo la lectura crítica que se buscaba.
+
+**Criterios cubiertos al 100 %:** Nombres exactos de los entregables; Requisitos de código (3 funciones, pandas); Encabezado del JSON: archivo, pareja, seed; `dimensiones` (separador `|` correcto); `valores_faltantes` (total y por columna); `duplicados`; `agrupacion_por_categoria` (`groupby`); `validacion_email` (regex con `.str`); `validacion_telefono` (regex con `.str`); `comparacion_con_p2`.
+
+**Observaciones:**
+
+1. Solo 2 commits tocaron `practica4/`, con un minuto de diferencia (6-dic 21:06 y 21:07): el mínimo son 3. Es lo único que les faltó.
+
+**Desglose:**
+
+| Criterio | Obtenido | Máximo |
+|---|:---:|:---:|
+| Nombres exactos de los entregables | 8 | 8 |
+| Requisitos de Git (3+ commits, rama integrada) | 6.7 | 8 |
+| Requisitos de código (3 funciones, pandas) | 12 | 12 |
+| Encabezado del JSON: archivo, pareja, seed | 6 | 6 |
+| `dimensiones` (separador `|` correcto) | 6 | 6 |
+| `valores_faltantes` (total y por columna) | 10 | 10 |
+| `duplicados` | 6 | 6 |
+| `agrupacion_por_categoria` (`groupby`) | 12 | 12 |
+| `validacion_email` (regex con `.str`) | 14 | 14 |
+| `validacion_telefono` (regex con `.str`) | 12 | 12 |
+| `comparacion_con_p2` | 6 | 6 |
+| **Total** | **99** | **100** |
+
 ### Práctica 3 — evaluación (16-nov-2026)
 
 **Calificación: 100 / 100**
