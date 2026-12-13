@@ -99,7 +99,7 @@ def estandarizar_categorica(df, log):
 
 
 def traducir_fecha_espanol(valor):
-    """Traduce meses escrittos en español y fechas compactas YYYYMMDD."""
+    """Traduce meses escritos en español y fechas compactas YYYYMMDD."""
     if pd.isna(valor):
         return valor
 
