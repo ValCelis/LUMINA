@@ -74,8 +74,6 @@ def generar_variables_derivadas(df):
     df["hora"] = df[COLUMNA_FECHA].dt.hour
     df["longitud_texto"] = df[COLUMNA_TEXTO].fillna("").astype(str).str.len()
 
-    # Verificar rangos solo en filas con timestamp valido.
-    # Las fechas ausentes producen NaN en las variables temporales derivadas.
     fechas_validas = df[COLUMNA_FECHA].notna()
     if not df.loc[fechas_validas, "mes"].between(1, 12).all():
         raise ValueError("El mes debe estar entre 1 y 12.")
