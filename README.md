@@ -275,3 +275,82 @@ Se utilizaron arreglos de NumPy para calcular estadísticas descriptivas, identi
 Se analizaron las dimensiones, valores faltantes, duplicados y promedios por categoría del dataset. También se validaron correos electrónicos y teléfonos mediante expresiones regulares y se compararon los resultados con la Práctica 2.
 
 
+
+### Práctica 5 — Limpieza y transformación de datos con pandas
+
+**Fecha de finalización:** 12/12/2026  
+**Semilla:** 21  
+**Dataset:** Citas Médicas
+
+**Descripción:**
+
+Se implementó un proceso de limpieza y transformación de datos utilizando pandas. Se eliminaron registros duplicados, se estandarizaron las categorías, se corrigieron los formatos de fecha y teléfono, se marcaron los correos electrónicos inválidos y se corrigieron los puntos decimales. Posteriormente, se identificaron y eliminaron valores atípicos y se trataron los valores faltantes mediante eliminación de filas e imputación con mediana y moda.
+
+**Resultados principales:**
+
+- **Registros de entrada:** 103,000.
+- **Registros de salida:** 92,682.
+- **Duplicados eliminados:** 3,000.
+- **Filas únicas eliminadas por valores atípicos:** 7,299.
+- **Filas eliminadas por valores faltantes:** 19.
+- **Fechas no convertibles:** 5,903 antes de las etapas posteriores de limpieza.
+- **Correos inválidos marcados:** 7,672.
+
+**Tratamiento de valores faltantes:**
+
+Se eliminaron las filas que presentaban más de tres valores faltantes. En las columnas numéricas se utilizó la mediana y en la columna categórica se utilizó la moda. Los valores faltantes de otras columnas se conservaron.
+
+**Agrupación por especialidad:**
+
+- **Promedio más alto:** Psicología, con 48.73.
+- **Promedio más bajo:** Pediatría, con 47.78.
+
+**Archivos generados:**
+
+- `practica5/resultados/citas_medicas-limpio.csv`
+- `practica5/resultados/log_limpieza.json`
+
+### Práctica 6 — Análisis exploratorio de datos y visualización con Matplotlib
+
+**Fecha de finalización:** 12/12/2026  
+**Semilla:** 21  
+**Dataset:** Citas Médicas
+
+**Descripción:**
+
+Se realizó un análisis exploratorio de los datos limpios de la Práctica 5 utilizando NumPy, pandas y Matplotlib. Se calcularon estadísticas descriptivas, se analizaron valores atípicos, se estudiaron correlaciones entre variables numéricas y se exploraron patrones temporales a partir de las fechas válidas.
+
+**Resultados principales:**
+
+- **Registros analizados:** 92,682.
+- **Timestamps ausentes:** 5,453.
+- **Registros con fecha válida:** 87,229.
+- **Correlación de Pearson global:** 0.024.
+
+**Correlación por especialidad:**
+
+- Cardiología: 0.038.
+- Dermatología: 0.031.
+- Nutrición: 0.020.
+- Oftalmología: 0.032.
+- Pediatría: 0.016.
+- Psicología: 0.016.
+- Traumatología: 0.018.
+
+**Hallazgos:**
+
+Los coeficientes de Pearson obtenidos son cercanos a cero, lo que indica una relación lineal muy débil entre las variables analizadas. La correlación global fue de 0.024, por lo que no se observa una asociación lineal importante entre la edad del paciente y el tiempo de espera.
+
+Los registros sin fecha válida se conservaron para el análisis general, pero no se utilizaron para calcular estadísticas temporales.
+
+**Visualizaciones generadas:**
+
+1. `fig1_histograma.png`
+2. `fig2_boxplot.png`
+3. `fig3_tendencia.png`
+4. `fig4_correlacion.png`
+
+**Archivo de resultados:**
+
+- `practica6/resultados/eda_estadisticas.json`
+

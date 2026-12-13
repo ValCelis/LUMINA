@@ -1,0 +1,87 @@
+{
+  "archivo_entrada": "citas_medicas-ruido_100000.csv",
+  "archivo_salida": "citas_medicas-limpio.csv",
+  "pareja": "Valeria Celis y Mariana Carrillo",
+  "seed": 21,
+  "filas_entrada": 103000,
+  "duplicados": {
+    "n_eliminados": 3000
+  },
+  "categorica": {
+    "columna": "especialidad",
+    "n_valores_estandarizados": 5763,
+    "problemas_corregidos": [
+      "MAYUSCULAS",
+      "minusculas",
+      "espacios extra"
+    ]
+  },
+  "formatos_fecha": {
+    "n_fechas_corregidas": 40978,
+    "formato_destino": "YYYY-MM-DD HH:MM:SS",
+    "formatos_encontrados": [
+      "YYYY-MM-DD",
+      "DD/MM/YYYY",
+      "DD-MM-YYYY o MM-DD-YYYY",
+      "YYYYMMDD",
+      "DD de mes de YYYY",
+      "DD-MM-YY HH:MM:SS"
+    ],
+    "n_fechas_no_convertibles": 5903
+  },
+  "formatos_telefono": {
+    "n_telefonos_corregidos": 9644,
+    "formato_destino": "XX-XXXX-XXXX",
+    "formatos_encontrados": [
+      "solo digitos",
+      "con espacios",
+      "+52 prefijo",
+      "(XX) XXXX-XXXX",
+      "truncado"
+    ]
+  },
+  "emails": {
+    "n_emails_invalidos_marcados": 7672,
+    "columna_agregada": "email_valido"
+  },
+  "outliers": {
+    "estrategia": "eliminar valores fuera de +-3 desviaciones estandar despues de corregir puntos decimales",
+    "numerica_1": {
+      "n_puntos_decimales_corregidos": 143,
+      "n_outliers_eliminados": 3826
+    },
+    "numerica_2": {
+      "n_puntos_decimales_corregidos": 131,
+      "n_outliers_eliminados": 3648
+    },
+    "filas_unicas_eliminadas": 7299
+  },
+  "valores_faltantes": {
+    "estrategia": "Eliminar filas con mas de 3 columnas vacias; imputar la mediana en las dos columnas numericas y la moda en la categorica.",
+    "filas_eliminadas_por_nulos": 19,
+    "valores_imputados_numerica_1": 3864,
+    "valores_imputados_numerica_2": 3813,
+    "valores_imputados_categorica": 3709
+  },
+  "agrupacion_datos_limpios": {
+    "promedio_numerica_1_por_categoria": {
+      "Pediatria": 47.78,
+      "Traumatologia": 47.89,
+      "Cardiologia": 48.23,
+      "Dermatologia": 48.35,
+      "Nutricion": 48.43,
+      "Oftalmologia": 48.67,
+      "Psicologia": 48.73
+    },
+    "categoria_promedio_mas_alto": {
+      "valor": "Psicologia",
+      "promedio": 48.73
+    },
+    "categoria_promedio_mas_bajo": {
+      "valor": "Pediatria",
+      "promedio": 47.78
+    }
+  },
+  "filas_salida": 92682,
+  "filas_eliminadas_total": 10318
+}

@@ -1,0 +1,118 @@
+{
+  "archivo": "citas_medicas-limpio.csv",
+  "pareja": "Valeria Celis y Mariana Carrillo",
+  "seed": 21,
+  "n_filas": 92682,
+  "timestamps_ausentes": 5453,
+  "filas_con_timestamp_valido": 87229,
+  "estadisticas_numerica_1": {
+    "columna": "tiempo_espera_min",
+    "media": 48.27,
+    "desviacion_estandar": 49.7,
+    "minimo": -260.0,
+    "percentil_25": 31.0,
+    "mediana": 41.0,
+    "percentil_75": 52.0,
+    "maximo": 396.0,
+    "sesgo": 4.58
+  },
+  "estadisticas_numerica_2": {
+    "columna": "edad_paciente",
+    "media": 49.43,
+    "desviacion_estandar": 52.55,
+    "minimo": -270.0,
+    "percentil_25": 30.0,
+    "mediana": 42.0,
+    "percentil_75": 55.0,
+    "maximo": 410.0,
+    "sesgo": 4.43
+  },
+  "outliers_iqr": {
+    "numerica_1": {
+      "Q1": 31.0,
+      "Q3": 52.0,
+      "IQR": 21.0,
+      "limite_inferior": -0.5,
+      "limite_superior": 83.5,
+      "n_outliers": 4592,
+      "porcentaje": 4.95
+    },
+    "numerica_2": {
+      "Q1": 30.0,
+      "Q3": 55.0,
+      "IQR": 25.0,
+      "limite_inferior": -7.5,
+      "limite_superior": 92.5,
+      "n_outliers": 4608,
+      "porcentaje": 4.97
+    }
+  },
+  "correlacion": {
+    "columnas": [
+      "tiempo_espera_min",
+      "edad_paciente"
+    ],
+    "coeficiente_pearson": 0.02,
+    "interpretacion": "debil positiva"
+  },
+  "tendencia_temporal": {
+    "promedio_por_mes": {
+      "1": 52.11,
+      "2": 51.19,
+      "3": 50.33,
+      "4": 47.45,
+      "5": 46.21,
+      "6": 44.89,
+      "7": 44.52,
+      "8": 45.57,
+      "9": 46.53,
+      "10": 48.58,
+      "11": 50.73,
+      "12": 51.24
+    },
+    "mes_pico": 1,
+    "promedio_por_dia_semana": {
+      "lunes": 49.76,
+      "martes": 50.78,
+      "miercoles": 47.53,
+      "jueves": 47.03,
+      "viernes": 46.64,
+      "sabado": 47.63,
+      "domingo": 48.28
+    },
+    "dia_pico": "martes",
+    "promedio_por_hora": {
+      "0": 47.91,
+      "1": 46.31,
+      "2": 46.26,
+      "3": 45.62,
+      "4": 46.5,
+      "5": 48.38,
+      "6": 49.33,
+      "7": 52.18,
+      "8": 54.0,
+      "9": 55.13,
+      "10": 54.46,
+      "11": 52.75,
+      "12": 50.57,
+      "13": 47.71,
+      "14": 46.43,
+      "15": 47.84,
+      "16": 46.35,
+      "17": 45.4,
+      "18": 45.56,
+      "19": 46.44,
+      "20": 44.34,
+      "21": 46.72,
+      "22": 46.25,
+      "23": 46.69
+    },
+    "hora_pico": 9
+  },
+  "variables_derivadas": {
+    "hora_extraida_de": "timestamp",
+    "dia_semana_extraido_de": "timestamp",
+    "mes_extraido_de": "timestamp",
+    "longitud_texto_de": "diagnostico_breve"
+  }
+}
