@@ -385,3 +385,89 @@ Los registros sin fecha válida se conservaron para el análisis general, pero n
 
 - `practica6/resultados/eda_estadisticas.json`
 
+
+
+
+
+## Proyecto final — Análisis del World Happiness Report (2005–2021)
+
+**Equipo:** 14-LUMINA
+**Tema:** Análisis de los indicadores de felicidad y bienestar a nivel mundial.
+
+**Integrantes:**
+
+- Carrillo Pérez Mariana
+- Cruz Salgado Oscar
+- Domínguez Celis Aketzalli Valeria
+- González Aceves Luis Fernando
+
+### Descripción general
+
+Se desarrolló un proyecto de análisis exploratorio y estadístico utilizando el conjunto de datos *World Happiness Report 2005–2021*, obtenido de Kaggle.
+
+El objetivo fue explorar la evolución de los indicadores de felicidad y bienestar en distintos países, analizar sus relaciones y estudiar los cambios observados durante el periodo de 2019 a 2021, con especial atención al contexto de la pandemia.
+
+### Librerias utilizadas
+
+- Python.
+- NumPy.
+- pandas.
+- Matplotlib.
+- Seaborn.
+- SciPy.
+
+### Estructura del proyecto
+
+- `proyecto/datos/`: contiene el dataset original y los datos procesados.
+- `proyecto/src/`: contiene los módulos de carga, limpieza, análisis estadístico, visualización y ejecución principal, además del notebook.
+- `proyecto/resultados/estadisticas/`: contiene los archivos CSV y JSON generados durante el análisis.
+- `proyecto/resultados/graficas/`: contiene las visualizaciones generadas.
+
+### Metodología
+
+1. **Carga y diagnóstico:** se importó el dataset y se revisaron sus dimensiones, variables, países y periodo.
+2. **Limpieza y preparación:** se analizaron los valores faltantes, registros duplicados, nombres de países y valores atípicos. Se documentaron las decisiones de limpieza mediante una bitácora.
+3. **Análisis estadístico:** se calcularon estadísticas descriptivas y correlaciones de Pearson y Spearman, además de analizar los cambios por país y año.
+4. **Análisis del periodo 2019–2021:** se construyó un panel con los países que contaban con información en los tres años.
+5. **Visualización:** se generaron gráficas utilizando Matplotlib y Seaborn para facilitar la interpretación de los resultados.
+
+### Resultados principales
+
+- **Registros analizados:** 2,089.
+- **Variables:** 12 columnas.
+- **Países:** 166.
+- **Periodo:** 2005–2021.
+- **Países incluidos en el panel 2019–2021:** 108.
+- **Gráficas generadas:** 10.
+
+**Evolución del promedio de felicidad en el panel:**
+
+| Año  | Promedio |
+| ---- | -------: |
+| 2019 |   5.7642 |
+| 2020 |   5.7235 |
+| 2021 |   5.6945 |
+
+Entre 2019 y 2020, el cambio medio fue de -0.0407 puntos. De los 108 países analizados, 60 presentaron una disminución y 48 un aumento en su puntuación de felicidad.
+
+**Tratamiento de valores atípicos:**
+
+Se identificaron 20 valores atípicos en la variable de esperanza de vida mediante el método del rango intercuartílico (IQR). Se conservaron para evitar eliminar observaciones que podrían representar situaciones reales de determinados países.
+
+**Consideraciones del análisis:**
+
+Los valores faltantes se documentaron y no se realizaron imputaciones. Asimismo, las correlaciones y los cambios observados representan asociaciones estadísticas y no demuestran relaciones de causalidad.
+
+### Archivos y ejecución
+
+El proyecto cuenta con módulos independientes para la carga de datos, limpieza, análisis y visualización.
+
+Para ejecutar el pipeline completo desde la raíz del repositorio LUMINA:
+
+```bash
+python -m proyecto.src.main
+```
+
+La ejecución genera los datos procesados, los resultados estadísticos y las 10 visualizaciones correspondientes en sus respectivas carpetas.
+
+
