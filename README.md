@@ -45,6 +45,76 @@ Listo ya estan los archivos requeridos.
 
 ## Observaciones del profesor
 
+### Práctica 6 — evaluación (16-dic-2026)
+
+**Calificación: 99 / 100**
+
+Entregada el **12-dic-2026 a las 21:19**, dentro del plazo (la entrega cerraba el lun 15-dic), así que no lleva penalización por retraso.
+
+**Lo que destaca:** **Práctica correcta en el contenido.** Igual que con otro equipo, se recalculó todo desde su propio CSV limpio en vez de compararlo contra la solución, porque su P5 dejó 92,682 filas y la referencia 92,593. Con esa comparación, los dieciséis estadísticos, el IQR, Pearson y la tendencia temporal coinciden: el `mes_pico` de enero que parecía diferir era el máximo correcto de su propia tabla.
+
+**Criterios cubiertos al 100 %:** Nombres exactos de los entregables; Requisitos de código (4 funciones, matplotlib, sin seaborn); Encabezado del JSON: archivo, pareja, seed; Las cuatro figuras (nombre literal y > 20 KB); `n_filas` (coincide con su propio CSV limpio); `estadisticas_numerica_1` (8 números + sesgo); `estadisticas_numerica_2` (8 números + sesgo); `outliers_iqr` (método IQR en las dos numéricas); `correlacion` (Pearson e interpretación); `tendencia_temporal` (mes, día y hora); `variables_derivadas`.
+
+**Observaciones:**
+
+1. Solo 2 commits tocaron `practica6/` y el mínimo son 3. Es lo único que les faltó en esta práctica.
+
+**Desglose:**
+
+| Criterio | Obtenido | Máximo |
+|---|:---:|:---:|
+| Nombres exactos de los entregables | 6 | 6 |
+| Requisitos de Git (3+ commits, rama integrada) | 5.8 | 7 |
+| Requisitos de código (4 funciones, matplotlib, sin seaborn) | 9 | 9 |
+| Encabezado del JSON: archivo, pareja, seed | 4 | 4 |
+| Las cuatro figuras (nombre literal y > 20 KB) | 18 | 18 |
+| `n_filas` (coincide con su propio CSV limpio) | 4 | 4 |
+| `estadisticas_numerica_1` (8 números + sesgo) | 12 | 12 |
+| `estadisticas_numerica_2` (8 números + sesgo) | 10 | 10 |
+| `outliers_iqr` (método IQR en las dos numéricas) | 12 | 12 |
+| `correlacion` (Pearson e interpretación) | 8 | 8 |
+| `tendencia_temporal` (mes, día y hora) | 7 | 7 |
+| `variables_derivadas` | 3 | 3 |
+| **Total** | **99** | **100** |
+
+### Práctica 5 — evaluación (16-dic-2026)
+
+**Calificación: 88 / 100**
+
+Entregada el **12-dic-2026 a las 21:10**, dentro del plazo (la entrega cerraba el lun 15-dic), así que no lleva penalización por retraso.
+
+**Lo que destaca:** 16 funciones, una por paso, y el único equipo que reportó por su cuenta un campo extra, `n_fechas_no_convertibles`, que es justo la advertencia 3 del enunciado: contar los `NaT` que produce tu propia conversión. La intención de auditar el pipeline está, y es lo que pedía la práctica.
+
+**Criterios cubiertos al 100 %:** Nombres exactos de los 3 entregables; Requisitos de Git (3+ commits, rama integrada); Requisitos de código (5 funciones, pandas); Encabezado de la bitácora; El `{tema}-limpio.csv` releído y verificado; `duplicados`; `categorica` (paso 2); `formatos_telefono` (paso 4); `emails` (paso 5); `agrupacion_datos_limpios` (paso 9).
+
+**Observaciones:**
+
+1. **Las cuentas no cuadran, y es la verificación 1 del enunciado.** `103000 − 3000 duplicados − 3826 outliers de la primera − 3648 de la segunda − 19 por nulos = 92,507`, pero la bitácora declara `filas_salida: 92682`. Son 175 filas de diferencia.
+2. La causa está en `eliminar_outliers()` (línea 247): construyen las dos máscaras sobre el **mismo** dataframe y registran `int(fuera.sum())` de cada una por separado, pero después eliminan la unión. Una fila que es outlier en las dos numéricas se **cuenta dos veces en la bitácora y se elimina una sola vez**. Esas 175 filas son justo el traslape.
+3. Se arregla contando contra lo ya marcado, no contra la columna: lleven una máscara acumulada y reporten `int((fuera & ~ya_eliminadas).sum())` para la segunda columna. Dos equipos lo resolvieron así y lo dejaron escrito en su código.
+4. **`n_fechas_corregidas` = 40,978 contra 9,608 de la referencia**, y la causa es un solo parámetro: el `dayfirst=True` de su `pd.to_datetime` (línea 149). Lo comprobamos sobre su propio dataset: sin ese parámetro cambian 9,608 fechas y con él 40,978. No es que corrijan más, es que `dayfirst=True` **reinterpreta unas 31,000 fechas ambiguas y les cambia el valor** —un `05/06/2023` que era 5 de junio pasa a ser 6 de mayo—. Como el enunciado dice que el archivo trae tanto `DD/MM/YYYY` como `MM-DD-YYYY`, forzar el día primero rompe las segundas. Quítenlo y el número cae solo.
+5. Los desajustes de `valores_imputados_numerica_1` y `_2` (por uno y por cuatro) y el de `filas_eliminadas_por_nulos` (19 contra 12) son consecuencia de las filas de más que llegaron al paso 8, no errores aparte: al corregir el traslape de outliers se acomodan.
+
+**Desglose:**
+
+| Criterio | Obtenido | Máximo |
+|---|:---:|:---:|
+| Nombres exactos de los 3 entregables | 8 | 8 |
+| Requisitos de Git (3+ commits, rama integrada) | 8 | 8 |
+| Requisitos de código (5 funciones, pandas) | 8 | 8 |
+| Encabezado de la bitácora | 4 | 4 |
+| El `{tema}-limpio.csv` releído y verificado | 16 | 16 |
+| `filas_entrada` / `filas_salida` y que las cuentas cuadren | 2 | 6 |
+| `duplicados` | 3 | 3 |
+| `categorica` (paso 2) | 7 | 7 |
+| `formatos_fecha` (paso 3) | 4.7 | 7 |
+| `formatos_telefono` (paso 4) | 6 | 6 |
+| `emails` (paso 5) | 4 | 4 |
+| `outliers` (pasos 6 y 7) | 8 | 10 |
+| `valores_faltantes` (paso 8) | 2.4 | 6 |
+| `agrupacion_datos_limpios` (paso 9) | 7 | 7 |
+| **Total** | **88** | **100** |
+
 ### Práctica 4 — evaluación (9-dic-2026)
 
 **Calificación: 99 / 100**
